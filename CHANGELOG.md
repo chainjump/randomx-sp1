@@ -4,6 +4,16 @@ All notable changes to `randomx-sp1` will be recorded here.
 
 The format follows Keep a Changelog, and releases use semantic versioning.
 
+## Unreleased
+
+- Upgraded the standalone guest and host tools to SP1 6.10.0. The rebuilt
+  guest and its verification key are available in Git. The latest standalone
+  proof bundle is the SP1 6.3.1 release from September.
+  [Guest artifacts](artifacts/sp1-6.10.0/) · [Release v0.1.1](https://github.com/chainjump/randomx-sp1/releases/tag/v0.1.1)
+- Chainjump used the library at `af41b2c` in its own SP1 6.10.0 guest.
+  The solver settled five swaps using that guest on November 18, 2026.
+  [Integration and proof records](README.md#sp1-6100-status)
+
 ## 0.1.1 - 2026-09-05
 
 - Updated network-client `h2` and `chacha20` dependencies; documented the

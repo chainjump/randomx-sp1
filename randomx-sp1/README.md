@@ -15,10 +15,13 @@ Each call constructs a fresh cache and is intentionally expensive. Consumers
 must impose any application-specific input-length and resource limits.
 
 Canonical compatibility is reviewed for RandomX's specified 0–60-byte key
-domain. Longer-key behavior is implementation-defined. See the
-[2026-09-05 review](../evidence/randomx-review-2026-09-05/README.md) for the
-superscalar fix, the known large-key difference, and the production SP1
-validation still required. The retained `v0.1.0` ELF predates the fix.
+domain. Longer-key behavior is implementation-defined. The September review
+documents the superscalar fix and the known large-key difference. Release
+`v0.1.1` includes a verified standalone proof for the corrected SP1 6.3.1
+guest. Chainjump subsequently proved its own guest on SP1 6.10.0.
+[Source review](../evidence/randomx-review-2026-09-05/README.md) ·
+[Standalone proof](../evidence/production-2026-09-05/README.md) ·
+[SP1 6.10.0 status](../README.md#sp1-6100-status)
 
 The `randomx-sp1-core`, `randomx-sp1-argon2`, and `randomx-softfp` crates are
 implementation details. Their public Rust items support repository audit and

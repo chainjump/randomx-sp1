@@ -11,13 +11,35 @@ embed an epoch key or a hashing blob. Canonical RandomX specifies keys of
 behavior is implementation-defined; see the review below for the known
 difference at key lengths of 2^32 bytes and above.
 
-Current source uses SP1 6.10.0. Its rebuilt ELF and vkey are in
-`artifacts/sp1-6.10.0/`; no network proof has been generated for that guest.
-The earlier artifacts and evidence below retain their original identities.
+## SP1 6.10.0 status
 
-A reproducible SP1 v6.3.1 ELF and its derived vkey identify the corrected
-`v0.1.1` standalone program. Its mainnet Groth16 proof passed both local SP1
-verification and the Ethereum-mainnet verifier demonstration.
+Chainjump builds `randomx_sp1::hash` into its own guest. Cargo loads library
+version `=0.1.1` from the sibling path `../randomx-sp1/randomx-sp1`. The
+November 2026 deployment pinned that checkout at
+`af41b2c51b19d7a540ecbae781ad24ed569900d8`, tagged
+`sp1-6.10.0-20261118-verified`. The source checkout supplies the library
+independently of GitHub Releases. [Solver installation][solver-installation] ·
+[Build provenance](docs/PROVENANCE.md#sp1-6100)
+
+On November 12, a Groth16 proof for Chainjump's guest and its 352-byte swap
+journal passed local SP1 verification and an Ethereum-mainnet `eth_call`.
+On November 18, the solver settled five swaps using that guest.
+[Chainjump proof request][chainjump-proof] · [Public values][chainjump-journal] ·
+[November 18 integration tag][integration-tag]
+
+The standalone guest commits a 32-byte RandomX digest under its own
+verification key. Its SP1 6.10.0 ELF produced the expected digest for Monero
+block 3,727,837 in 6,485,505,563 cycles locally. The 6.10.0 standalone
+evidence covers the ELF, its key, and this local execution. The latest
+published standalone Groth16 proof bundle is `v0.1.1` on SP1 6.3.1.
+[Standalone ELF and key](artifacts/sp1-6.10.0/) ·
+[Execution and network proof status](network-prover/README.md) · [Published releases][releases]
+
+[solver-installation]: https://docs.chainjump.org/solvers/setup/installation/
+[chainjump-proof]: https://explorer.succinct.xyz/request/0x3788794b0bb312dc85115aa46cb74f5f9a1a65204dab1266081d0b4d9574572f
+[chainjump-journal]: https://docs.chainjump.org/proofs/public-values/
+[integration-tag]: https://api.github.com/repos/chainjump/randomx-sp1/git/tags/d4a9a1cbd2a3ca84a914ef756344cb2d713a5df4
+[releases]: https://github.com/chainjump/randomx-sp1/releases
 
 ## SP1 6.3.1 release status
 
@@ -70,18 +92,18 @@ syscall, dependency, and provenance review is recorded in
 ## Quickstart for dependent SP1 programs
 
 Use `randomx-sp1` as a Rust source dependency inside the dependent program's
-own SP1 guest. The crate is not published to crates.io. Pin the immutable
-source revision containing the superscalar correction:
+own SP1 guest. The crate is not published to crates.io. This example pins the
+revision used in Chainjump's verified SP1 6.10.0 deployment.
 
 ```toml
 [dependencies]
-randomx-sp1 = { git = "https://github.com/chainjump/randomx-sp1.git", rev = "a51cbed4e364e0a346e9e3f1c48e7468757d081b" }
+randomx-sp1 = { git = "https://github.com/chainjump/randomx-sp1.git", rev = "af41b2c51b19d7a540ecbae781ad24ed569900d8" }
 sp1-zkvm = "=6.10.0"
 ```
 
 The SP1 6.3.1 `v0.1.1` ELF used source revision
 `5b18879863d140d7ae1aaa25fb2534da4bf89de4`; its proof does not cover this upgrade.
-The previous pin, `01d7e7de62b0fa980feb017bde5bc4bb77895c75`, contains the bug.
+Revision `01d7e7de62b0fa980feb017bde5bc4bb77895c75` predates the superscalar fix.
 
 The only stable library entry point is `randomx_sp1::hash`:
 

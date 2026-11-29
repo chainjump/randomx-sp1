@@ -9,9 +9,12 @@ artifacts not attached to a release are development material.
 
 Release `v0.1.0` contains incorrect superscalar `IMULH_R` and `ISMULH_R`
 register-selection metadata. The correction and regression test are committed
-in `48e096823fd332076c2b5ab0e272beee27b2b473`. No tagged release or rebuilt SP1
-guest containing that fix has been validated in this review. Do not use the
-old release or its dependency revision for a new production deployment.
+in `48e096823fd332076c2b5ab0e272beee27b2b473`. The corrected `v0.1.1` guest
+was built with SP1 6.3.1. Its standalone proof passed local SP1 verification
+and the Ethereum-mainnet verifier. Do not use the old `v0.1.0` release or
+its dependency revision for a new production deployment.
+[v0.1.1 validation](evidence/production-2026-09-05/README.md) ·
+[SP1 6.10.0 status](README.md#sp1-6100-status)
 
 The [review record](evidence/randomx-review-2026-09-05/README.md) distinguishes
 the confirmed generator defect from the remaining noncritical differences
