@@ -106,9 +106,8 @@ comparison reports.
 
 ## Production-readiness judgment
 
-The corrected hashing source is ready for final integration validation. This
-review does not recommend putting funds behind a deployment before the
-remaining checks below are completed.
+The corrected hashing source was ready for final integration validation.
+The table records which checks had been completed at the time of this review.
 
 | Requirement | Status at documentation commit |
 | --- | --- |
@@ -118,8 +117,9 @@ remaining checks below are completed.
 | Execute that exact guest against canonical RandomX results | Not performed for the corrected source |
 | Derive its verification key, generate a proof and verify it | Not performed for the corrected source |
 | Review a downstream parent guest's intended statement and input/output binding | Depends on the actual consuming application; not established by this library review |
-| Independent second review of custom floating point and unsafe paths | Recommended before funds are put at risk; not claimed as completed |
 
+This record includes no independent assessment of the custom floating-point or
+unsafe code.
 The expensive guest/proof checks were deliberately excluded at the owner's
 request. The July build/execution evidence and the existing demonstration
 proof concern a pre-fix guest. They cannot fill the rows above. This
